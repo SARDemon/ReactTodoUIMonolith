@@ -73,7 +73,7 @@ function TodoApp() {
                         variant="outlined"
                         color="secondary"
                         fullWidth
-                        value={newTask.title}
+                        value={newTask.title+" Amir"}
                         margin="normal"
                         onChange={(e) => setNewTask({ ...newTask, title: e.target.value })}
                         InputProps={{
