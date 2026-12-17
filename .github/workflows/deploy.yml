@@ -1,0 +1,18 @@
+name: Deploy Frontend
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Download latest code
+        uses: actions/checkout@v4
+      - name: Install exact dependencies
+        run: npm ci
+      - name: Compile React into static HTML/JS/CSS
+        env:
+          REACT_APP_API_URL: /api
+        run: npm run build
+      - name: Publish to Nginx folder
+        run: |
