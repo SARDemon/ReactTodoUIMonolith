@@ -17,6 +17,7 @@ jobs:
       - name: Compile React into static HTML/JS/CSS
         env:
           REACT_APP_API_URL: /api
+          CI: false
         run: npm run build
 
       - name: Publish to Nginx folder
